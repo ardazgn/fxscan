@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "description": "Check a FiveM server folder in the browser with netguard and cfx-lint: security findings, setup problems and a health score.",
   "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/ardazgn/fxscan.git" },
+  "homepage": "https://ardaozgun.com/scan/",
   "author": "Arda Ozgun",
   "private": true,
   "type": "module",
