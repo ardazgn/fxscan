@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FiveM server check: security and setup, in your browser · Arda Özgün</title>
+<meta name="description" content="Drop your FiveM server folder and get a health score: exploitable net events (netguard) and manifest, dependency and server.cfg problems (cfx-lint). Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://ardaozgun.com/scan/">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ardaozgun.com/scan/">
+<meta property="og:title" content="How safe is your FiveM server?">
+<meta property="og:description" content="Drop your server folder, get a health score. Finds exploitable net events and broken manifests. Nothing is uploaded.">
+<meta property="og:image" content="https://ardaozgun.com/scan/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { var t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="/" aria-label="Arda Özgün, home">
+    <svg class="mark" viewBox="0 0 124 64" aria-hidden="true"><g transform="translate(6 6)" fill="none" stroke-width="12"><circle cx="26" cy="26" r="20" stroke="currentColor"/><path d="M46 0V32" stroke="currentColor"/><path d="M46 31.99V32A14 14 0 0 0 60 46H86" stroke="currentColor" stroke-linejoin="round"/><circle cx="86" cy="26" r="20" class="o"/></g></svg>
+  </a>
+  <nav>
+    <a href="/#tools">Tools</a>
+    <a href="https://github.com/ardazgn">GitHub</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="intro" class="intro">
+    <p class="eyebrow">FiveM server check</p>
+    <h1>How safe is your server<span class="dot">?</span></h1>
+    <p class="lede">Drop your server folder and get a health score in seconds. It finds net events cheaters can abuse for free money and items, and the manifest, dependency and <code>server.cfg</code> mistakes that break resources.</p>
+  </section>
+
+  <section id="drop" class="drop" tabindex="0" aria-label="Drop your server folder here">
+    <div class="drop-inner">
+      <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14a4 4 0 0 1 4-4h9l4 5h15a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 22v12m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="drop-title">Drop your server folder here</p>
+      <p class="drop-sub">The folder with <code>server.cfg</code> and <code>resources/</code>, a single resource, or a <code>.zip</code></p>
+      <div class="drop-buttons">
+        <label class="btn primary">Choose folder<input id="pick-folder" type="file" webkitdirectory multiple hidden></label>
+        <label class="btn">Choose .zip<input id="pick-zip" type="file" accept=".zip,application/zip" hidden></label>
+        <button id="sample" class="btn ghost" type="button">Try a sample server</button>
+      </div>
+      <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Nothing is uploaded. The scan runs in this page, on your computer.</p>
+    </div>
+  </section>
+
+  <section id="status" class="status" hidden>
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="status-text" role="status">Reading files...</p>
+  </section>
+
+  <section id="results" hidden></section>
+
+  <section class="how">
+    <h2 class="section-title"><span>?</span> What it checks</h2>
+    <div class="how-grid">
+      <div>
+        <h3>Security <small>netguard</small></h3>
+        <p>Server net events and callbacks that trust what the client sends: amounts, item names, player ids. These are the events money and item spawners call from an executor.</p>
+      </div>
+      <div>
+        <h3>Setup <small>cfx-lint</small></h3>
+        <p>Every <code>fxmanifest.lua</code> and your <code>server.cfg</code> together: missing files and dependencies, start order, duplicates, typos and cycles.</p>
+      </div>
+      <div>
+        <h3>In your pipeline</h3>
+        <p>Both are free and open source. Run <code>npx fivem-netguard .</code> and <code>npx cfx-lint .</code> locally or in CI, or give them to your AI agent as MCP servers.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>© 2026 Arda Özgün</span>
+  <span><a href="https://github.com/ardazgn/netguard">netguard</a> · <a href="https://github.com/ardazgn/cfx-lint">cfx-lint</a> · <a href="/">ardaozgun.com</a></span>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
