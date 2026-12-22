@@ -2,6 +2,8 @@
 
 The browser server check at [ardaozgun.com/scan](https://ardaozgun.com/scan): drop a FiveM server folder (or one resource, or a `.zip`) and get a health score from [netguard](https://github.com/ardazgn/netguard) (security) and [cfx-lint](https://github.com/ardazgn/cfx-lint) (setup). Everything runs in the page; no file is uploaded. This repository is the whole page, so you can check that yourself.
 
+**[Open the server check](https://ardaozgun.com/scan/)** · [Documentation](https://ardaozgun.com/docs/fxscan/)
+
 ## How it works
 
 netguard and cfx-lint are imported from their sources (`../netguard`, `../cfx-lint`) and run unchanged in a Web Worker. Their Node imports are pointed at small browser stand-ins in `src/shims/` (see `vite.config.ts`):
